@@ -84,6 +84,34 @@ if (CONTACT.instagram) cl.insertAdjacentHTML('beforeend', `<a class="btn btn-gho
 if (CONTACT.telegram) cl.insertAdjacentHTML('beforeend', `<a class="btn btn-ghost" href="https://t.me/${CONTACT.telegram}" target="_blank" rel="noopener">Telegram ↗</a>`);
 $('#yr').textContent = new Date().getFullYear();
 
+// ---------- contact form → Google Form (answers land in the form's Responses) ----------
+const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLScm0dm6WOwOIjglw4RU2D7pqsNjm7ju50UfPwhYNIN5jaxdKg/formResponse';
+const GF = {name: 'entry.136525858', contact: 'entry.4679745', brand: 'entry.269699099', need: 'entry.222897475', message: 'entry.1349951613'};
+(function contactForm() {
+  const f = $('#cform'), err = $('#fErr'), chips = [...document.querySelectorAll('#chips .chip')];
+  chips.forEach((c) => c.addEventListener('click', () => { c.classList.toggle('on'); c.closest('.field').classList.remove('bad'); }));
+  f.querySelectorAll('input, textarea').forEach((el) => el.addEventListener('input', () => el.closest('.field').classList.remove('bad')));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = {name: f.name.value.trim(), contact: f.contact.value.trim(), brand: f.brand.value.trim(), message: f.message.value.trim(),
+      need: chips.filter((c) => c.classList.contains('on')).map((c) => c.textContent).join(', ')};
+    let bad = false;
+    ['name', 'contact', 'brand', 'message'].forEach((k) => { const b = !v[k]; f[k].closest('.field').classList.toggle('bad', b); bad = bad || b; });
+    if (!v.need) { $('.chips-field').classList.add('bad'); bad = true; }
+    if (bad) { err.textContent = 'Please fill in every field and pick at least one option.'; return; }
+    err.textContent = '';
+    const btn = $('.f-send', f); btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
+    const body = new URLSearchParams(); Object.keys(GF).forEach((k) => body.append(GF[k], v[k]));
+    try {
+      await fetch(GFORM, {method: 'POST', mode: 'no-cors', body}); // Google doesn't let the site read the reply; a network error throws
+      f.hidden = true; $('#fDone').hidden = false;
+    } catch (_) {
+      err.textContent = 'Could not send. Check your connection and try again.';
+      btn.disabled = false; btn.querySelector('span').textContent = 'Send it';
+    }
+  });
+})();
+
 // ---------- drag-to-scroll strips ----------
 function dragScroll(el) {
   let down = false, sx = 0, sl = 0;

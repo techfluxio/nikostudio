@@ -103,6 +103,29 @@
     <section class="contact" id="contact">
       <p class="eyebrow reveal">Got a brand that needs to move?</p>
       <h2 class="big reveal">Let's make it<br><em>impossible</em> to scroll past.</h2>
+      <form class="cform reveal" id="cform" novalidate>
+        <div class="f-row">
+          <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Aarav Sharma" required></label>
+          <label class="field"><span>Email or Instagram</span><input name="contact" type="text" autocomplete="email" placeholder="you@brand.com or @yourbrand" required></label>
+        </div>
+        <label class="field"><span>Brand or business</span><input name="brand" type="text" autocomplete="organization" placeholder="What's it called?" required></label>
+        <fieldset class="field chips-field">
+          <legend>What do you need?</legend>
+          <div class="chips" id="chips">
+            <button type="button" class="chip">Reels</button><button type="button" class="chip">Motion graphics</button><button type="button" class="chip">Podcast edit</button><button type="button" class="chip">Social design</button><button type="button" class="chip">Something else</button>
+          </div>
+        </fieldset>
+        <label class="field"><span>Tell us about it</span><textarea name="message" rows="4" placeholder="The idea, the goal, links, anything that helps." required></textarea></label>
+        <div class="f-foot">
+          <p class="f-err" id="fErr" role="alert"></p>
+          <button class="btn f-send" type="submit"><span>Send it</span><b class="arrow">→</b></button>
+        </div>
+      </form>
+      <div class="f-done" id="fDone" hidden>
+        <span class="done-dot"></span>
+        <h3>Got it, thanks!</h3>
+        <p>Your message is in. We'll get back to you soon.</p>
+      </div>
       <div class="contact-links reveal" id="contactLinks"></div>
     </section>
   </main>
