@@ -189,7 +189,7 @@ addEventListener('keydown', (e) => {
   function frame(now) {
     if (!geo) return requestAnimationFrame(frame);
     if (t0 === null) t0 = now;
-    const t = reduce ? DROP + 0.01 : (now - t0) / 1000;
+    const t = reduce ? DROP + 0.6 : (now - t0) / 1000; // reduced motion: dot resting on the first i
     const s = state(t);
     const q = s.land >= 0 ? damp(t - s.land) : 0;
     dot.style.transform = `translate(${s.x}px, ${s.y}px) translateY(${geo.d * 0.3}px) scale(${1 + 0.32 * q}, ${1 - 0.4 * q}) translateY(${-geo.d * 0.3}px)`;
