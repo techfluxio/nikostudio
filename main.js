@@ -165,6 +165,7 @@ function showLB() {
     // started inside the tap itself, so the browser allows sound
     const v = document.createElement('video');
     v.src = it.src; v.poster = it.poster; v.controls = true; v.playsInline = true; v.muted = false;
+    v.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback'); v.disablePictureInPicture = true;
     stage.appendChild(v);
     const p = v.play();
     if (p) p.catch(() => {
@@ -176,7 +177,7 @@ function showLB() {
       stage.appendChild(b);
     });
   } else {
-    stage.innerHTML = `<img src="${it.src}" alt="">`;
+    stage.innerHTML = `<img src="${it.src}" alt="" draggable="false">`;
   }
   cap.textContent = `${it.cap}  ·  ${lbI + 1} / ${lbItems.length}`;
 }
@@ -251,3 +252,7 @@ addEventListener('keydown', (e) => {
   document.fonts.ready.then(() => { measure(); requestAnimationFrame(frame); });
   addEventListener('resize', () => { measure(); if (reduce) requestAnimationFrame(frame); });
 })();
+
+// no right-click save / drag-out on videos and images
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('video, img, .shot, .reel, .phone, .lb-stage')) e.preventDefault(); });
+document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('video, img')) e.preventDefault(); });
