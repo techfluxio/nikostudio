@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="cursor" aria-hidden="true"></div>
@@ -146,7 +146,8 @@
   </div>
 
   <!-- ENTRY CHOICE -->
-  <div class="gate" id="gate" role="dialog" aria-modal="false" aria-labelledby="gateT" hidden>
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden>
+   <div class="gate-card">
     <span class="gate-dot"></span>
     <h3 id="gateT">Video playback preferences</h3>
     <p>This portfolio features video work. Accept to play reels automatically as you browse, or reject to play them only when selected.</p>
@@ -154,6 +155,7 @@
       <button class="btn btn-ghost" id="gateNo" type="button">Reject</button>
       <button class="btn" id="gateYes" type="button">Accept all</button>
     </div>
+   </div>
   </div>
 
   <script src="main.js?v=3"></script>
