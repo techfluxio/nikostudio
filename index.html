@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nikostudio — motion, edits & social design</title>
+  <meta name="description" content="nikostudio makes scroll-stopping reels, motion graphics and social design for brands.">
+  <meta property="og:title" content="nikostudio — motion, edits & social design">
+  <meta property="og:description" content="Scroll-stopping reels, motion graphics and social design for brands.">
+  <meta property="og:image" content="media/og.jpg">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="nikostudio home">niko<span class="logo-dot"></span>studio</a>
+    <nav>
+      <a href="#reels">Reels</a>
+      <a href="#design">Design</a>
+      <a href="#services">Services</a>
+      <a class="btn btn-sm" href="#contact">Start a project</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Motion · Edits · Social design</p>
+        <h1 class="wordmark" aria-label="nikostudio">
+          <span class="wm-line" id="wm"><span>n</span><span class="ii">ı</span><span>k</span><span>o</span><span class="soft">s</span><span class="soft">t</span><span class="soft">u</span><span class="soft">d</span><span class="ii soft">ı</span><span class="soft">o</span></span>
+          <span class="hero-dot" id="heroDot"></span>
+        </h1>
+        <p class="lede reveal">We make brands <em>move</em>: reels that stop the scroll, motion graphics with personality and feeds that look like they belong together.</p>
+        <div class="hero-cta reveal">
+          <a class="btn" href="#reels">See the work</a>
+          <a class="btn btn-ghost" href="#contact">Let's talk</a>
+        </div>
+      </div>
+      <div class="hero-phones" aria-hidden="true">
+        <div class="phone p1"><video src="media/reels/tirhutwala.mp4" poster="media/reels/tirhutwala.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="phone p2"><video src="media/reels/dew.mp4" poster="media/reels/dew.jpg" muted loop playsinline preload="metadata"></video></div>
+        <div class="phone p3"><video src="media/reels/podcast.mp4" poster="media/reels/podcast.jpg" muted loop playsinline preload="metadata"></video></div>
+      </div>
+      <a class="scroll-cue" href="#reels" aria-label="Scroll to work"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Reels</span><i></i><span>Motion graphics</span><i></i><span>Podcast edits</span><i></i><span>Ads</span><i></i><span>Social design</span><i></i><span>Media kits</span><i></i>
+        <span>Reels</span><i></i><span>Motion graphics</span><i></i><span>Podcast edits</span><i></i><span>Ads</span><i></i><span>Social design</span><i></i><span>Media kits</span><i></i>
+      </div>
+    </div>
+
+    <!-- REELS -->
+    <section class="section" id="reels">
+      <div class="sec-head">
+        <p class="sec-num">01</p>
+        <h2 class="reveal">Selected <em>motion</em></h2>
+        <p class="sec-sub reveal">Vertical edits built for the feed. Tap any reel to watch it with sound.</p>
+      </div>
+      <div class="reel-grid" id="reelGrid"></div>
+    </section>
+
+    <!-- DESIGN -->
+    <section class="section" id="design">
+      <div class="sec-head">
+        <p class="sec-num">02</p>
+        <h2 class="reveal">Social <em>design</em></h2>
+        <p class="sec-sub reveal">Complete post, story and banner sets: one visual system per brand. Drag or scroll each strip.</p>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="sec-head">
+        <p class="sec-num">03</p>
+        <h2 class="reveal">What we <em>do</em></h2>
+      </div>
+      <div class="services">
+        <article class="svc reveal"><span class="svc-n">/01</span><h3>Reels &amp; short-form</h3><p>Hook-first edits with real transitions, sound design and pacing that holds people to the last second.</p></article>
+        <article class="svc reveal"><span class="svc-n">/02</span><h3>Motion graphics</h3><p>Kinetic type, logo animation and explainer pieces, built frame by frame with no templates.</p></article>
+        <article class="svc reveal"><span class="svc-n">/03</span><h3>Podcast &amp; talking head</h3><p>Long conversations cut into sharp clips with captions that feel designed, not slapped on.</p></article>
+        <article class="svc reveal"><span class="svc-n">/04</span><h3>Social design</h3><p>Posts, carousels, stories, menus and media kits that make a feed look like one brand.</p></article>
+      </div>
+      <ol class="process">
+        <li class="reveal"><b>Brief</b><span>You tell us the goal, the audience and the vibe.</span></li>
+        <li class="reveal"><b>Concept</b><span>We come back with a direction and a first look.</span></li>
+        <li class="reveal"><b>Make</b><span>Edit, animate and design, with every frame checked.</span></li>
+        <li class="reveal"><b>Deliver</b><span>Ready-to-post files in every size you need.</span></li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="eyebrow reveal">Got a brand that needs to move?</p>
+      <h2 class="big reveal">Let's make it<br><em>impossible</em> to scroll past.</h2>
+      <div class="contact-links reveal" id="contactLinks"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="yr"></span> nikostudio</span>
+    <span class="foot-note">Brands marked "Concept" are self-initiated samples, made to show what we can do.</span>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lb-stage" id="lbStage"></div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
