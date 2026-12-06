@@ -9,6 +9,8 @@ const CONTACT = {
 const REELS = [
   {id: 'tirhutwala', title: 'TirhutWala', kind: 'Brand reel · motion graphics', text: 'One makhana carries the whole film: it bounces through type, products and a dot portrait for a snack brand from Bihar.', tags: ['Motion graphics', 'Kinetic type'], flag: 'Spec work'},
   {id: 'dew', title: 'DEW Skincare', kind: 'Product ad', text: 'Beat-cut product ad with UI callouts, a time-of-day hook and a clean before/after reveal.', tags: ['Ad', 'Sound design'], flag: 'Concept'},
+  {id: 'fiori-gift', title: 'FIORI · The Gift', kind: 'Restaurant reel', text: 'Gift-certificate promo for a restaurant in Minsk: letter-mask zoom through the logo, letter-by-letter copy and an envelope reveal.', tags: ['Restaurant', 'Kinetic type'], flag: 'Spec work'},
+  {id: 'fiori-corporate', title: 'FIORI · POV Corporate', kind: 'Restaurant reel', text: 'POV-style party promo cut at 120 BPM with whip pans, speed ramps and a ticking checklist.', tags: ['Restaurant', 'Trend edit'], flag: 'Spec work'},
   {id: 'podcast', title: 'Podcast clip', kind: 'Podcast edit', text: 'A long conversation cut into a vertical clip with designed, word-by-word captions.', tags: ['Podcast', 'Captions']},
   {id: 'talkinghead', title: 'Talking head', kind: 'Creator edit', text: 'Counters, punch-ins and pacing that keep a straight-to-camera video moving.', tags: ['Talking head', 'Motion']},
 ];

@@ -96,7 +96,7 @@ body::before { content: ''; position: fixed; inset: -50%; z-index: 100; pointer-
 @media (max-width: 720px) { .sec-head { grid-template-columns: 1fr; } .sec-sub { grid-column: 1; } .sec-num { padding: 0 0 6px; } }
 
 /* reels */
-.reel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); }
+.reel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
 @media (max-width: 1000px) { .reel-grid { grid-template-columns: repeat(2, 1fr); } }
 .reel { cursor: pointer; }
 .reel-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.07);
