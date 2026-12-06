@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="cursor" aria-hidden="true"></div>
@@ -132,6 +132,7 @@
 
   <footer class="foot">
     <span>© <span id="yr"></span> nikostudio</span>
+    <a href="#" class="foot-link" id="gateOpen">Video settings</a>
     <span class="foot-note">Brands marked "Concept" are self-initiated samples, made to show what we can do.</span>
   </footer>
 
@@ -144,6 +145,17 @@
     <p class="lb-cap" id="lbCap"></p>
   </div>
 
-  <script src="main.js?v=2"></script>
+  <!-- ENTRY CHOICE -->
+  <div class="gate" id="gate" role="dialog" aria-modal="false" aria-labelledby="gateT" hidden>
+    <span class="gate-dot"></span>
+    <h3 id="gateT">This site is full of reels</h3>
+    <p>Accept all to let them play as you scroll. Reject and they stay still until you tap one.</p>
+    <div class="gate-btns">
+      <button class="btn btn-ghost" id="gateNo" type="button">Reject</button>
+      <button class="btn" id="gateYes" type="button">Accept all</button>
+    </div>
+  </div>
+
+  <script src="main.js?v=3"></script>
 </body>
 </html>

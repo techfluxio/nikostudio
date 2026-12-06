@@ -128,9 +128,26 @@ function dragScroll(el) {
 // ---------- reveal + autoplay in view ----------
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.12});
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+// ---------- entry choice: Accept all = reels play as you scroll, Reject = only on tap ----------
+let mediaOK = localStorage.getItem('nk-media'); // 'yes' | 'no' | null (not asked yet)
+const canAuto = () => mediaOK === 'yes' && !reduce;
+const gate = $('#gate');
+const playVisible = () => document.querySelectorAll('.reel video, .phone video').forEach((v) => { const r = v.getBoundingClientRect(); if (canAuto() && !lb.classList.contains('open') && r.bottom > 0 && r.top < innerHeight) { v.preload = 'auto'; v.play().catch(() => {}); } });
+function choose(ok) {
+  mediaOK = ok ? 'yes' : 'no'; localStorage.setItem('nk-media', mediaOK);
+  gate.classList.remove('show'); setTimeout(() => (gate.hidden = true), 400);
+  if (ok) playVisible(); else document.querySelectorAll('video').forEach((v) => v.pause());
+}
+$('#gateYes').onclick = () => choose(true); $('#gateNo').onclick = () => choose(false);
+const openGate = () => { gate.hidden = false; requestAnimationFrame(() => gate.classList.add('show')); };
+if (!mediaOK) setTimeout(openGate, 900);
+$('#gateOpen').onclick = (e) => { e.preventDefault(); openGate(); };
+// nothing keeps playing when the tab or phone screen is left
+document.addEventListener('visibilitychange', () => { if (document.hidden) document.querySelectorAll('video').forEach((v) => v.pause()); else playVisible(); });
+
 const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target;
-  if (e.isIntersecting && !reduce && !lb.classList.contains('open')) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  if (e.isIntersecting && canAuto() && !lb.classList.contains('open')) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
 }), {threshold: 0.35});
 document.querySelectorAll('video').forEach((v) => {
   vio.observe(v);
@@ -157,7 +174,7 @@ const lb = $('#lb'), stage = $('#lbStage'), cap = $('#lbCap');
 let lbItems = [], lbI = 0;
 function openLB(items, i) { document.querySelectorAll('.reel video, .phone video').forEach((v) => v.pause()); lbItems = items; lbI = i; showLB(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
 function closeLB() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.body.style.overflow = '';
-  document.querySelectorAll('.reel video, .phone video').forEach((v) => { const r = v.getBoundingClientRect(); if (!reduce && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); }); }
+  playVisible(); }
 function showLB() {
   const it = lbItems[lbI];
   stage.innerHTML = '';
