@@ -197,6 +197,8 @@ body::before { content: ''; position: fixed; inset: -50%; z-index: 100; pointer-
 .lb-stage { max-width: 92vw; max-height: 84vh; display: grid; place-items: center; }
 .lb-stage img { max-width: 92vw; max-height: 84vh; border-radius: 10px; }
 .lb-stage video { max-height: 84vh; max-width: 92vw; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; }
+.lb-stage { position: relative; }
+.lb-sound { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 12px 20px; background: var(--acc); color: var(--bg); font: 600 15px var(--body); cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
 .lb-close { position: absolute; top: 18px; right: 22px; font-size: 40px; line-height: 1; background: none; border: 0; color: var(--ink); cursor: pointer; }
 .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--ink); font-size: 30px; cursor: pointer; }
 .lb-nav:hover { background: var(--acc); color: var(--bg); }

@@ -130,9 +130,12 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target;
-  if (e.isIntersecting && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+  if (e.isIntersecting && !reduce && !lb.classList.contains('open')) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
 }), {threshold: 0.35});
-document.querySelectorAll('video').forEach((v) => vio.observe(v));
+document.querySelectorAll('video').forEach((v) => {
+  vio.observe(v);
+  v.addEventListener('play', () => { if (lb.classList.contains('open')) v.pause(); }); // nothing plays behind the open player
+});
 
 // ---------- nav ----------
 const nav = $('.nav');
@@ -152,13 +155,29 @@ if (matchMedia('(hover: hover)').matches) {
 // ---------- lightbox ----------
 const lb = $('#lb'), stage = $('#lbStage'), cap = $('#lbCap');
 let lbItems = [], lbI = 0;
-function openLB(items, i) { lbItems = items; lbI = i; showLB(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-function closeLB() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.body.style.overflow = ''; }
+function openLB(items, i) { document.querySelectorAll('.reel video, .phone video').forEach((v) => v.pause()); lbItems = items; lbI = i; showLB(); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+function closeLB() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); stage.innerHTML = ''; document.body.style.overflow = '';
+  document.querySelectorAll('.reel video, .phone video').forEach((v) => { const r = v.getBoundingClientRect(); if (!reduce && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); }); }
 function showLB() {
   const it = lbItems[lbI];
-  stage.innerHTML = it.type === 'video'
-    ? `<video src="${it.src}" poster="${it.poster}" controls autoplay playsinline></video>`
-    : `<img src="${it.src}" alt="">`;
+  stage.innerHTML = '';
+  if (it.type === 'video') {
+    // started inside the tap itself, so the browser allows sound
+    const v = document.createElement('video');
+    v.src = it.src; v.poster = it.poster; v.controls = true; v.playsInline = true; v.muted = false;
+    stage.appendChild(v);
+    const p = v.play();
+    if (p) p.catch(() => {
+      // browser refused sound: play muted and offer a one-tap unmute
+      v.muted = true; v.play().catch(() => {});
+      const b = document.createElement('button');
+      b.className = 'lb-sound'; b.textContent = '🔊 Tap for sound';
+      b.onclick = (e) => { e.stopPropagation(); v.muted = false; v.play(); b.remove(); };
+      stage.appendChild(b);
+    });
+  } else {
+    stage.innerHTML = `<img src="${it.src}" alt="">`;
+  }
   cap.textContent = `${it.cap}  ·  ${lbI + 1} / ${lbItems.length}`;
 }
 const step = (d) => { lbI = (lbI + d + lbItems.length) % lbItems.length; showLB(); };
