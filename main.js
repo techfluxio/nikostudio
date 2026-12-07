@@ -8,6 +8,7 @@ const CONTACT = {
 
 const REELS = [
   {id: 'tirhutwala', title: 'TirhutWala', kind: 'Brand reel · motion graphics', text: 'One makhana carries the whole film: it bounces through type, products and a dot portrait for a snack brand from Bihar.', tags: ['Motion graphics', 'Kinetic type'], flag: 'Spec work'},
+  {id: 'jhaji', title: 'JhaJi Store', kind: '2026 recap · motion graphics', text: 'A year-in-review for a pickle brand from Mithila: a hero shot for every jar, month-by-month 2026 milestones and an original beat-synced score.', tags: ['Motion graphics', 'Sound design'], flag: 'Spec work'},
   {id: 'dew', title: 'DEW Skincare', kind: 'Product ad', text: 'Beat-cut product ad with UI callouts, a time-of-day hook and a clean before/after reveal.', tags: ['Ad', 'Sound design'], flag: 'Concept'},
   {id: 'fiori-gift', title: 'FIORI · The Gift', kind: 'Restaurant reel', text: 'Gift-certificate promo for a restaurant in Minsk: letter-mask zoom through the logo, letter-by-letter copy and an envelope reveal.', tags: ['Restaurant', 'Kinetic type'], flag: 'Spec work'},
   {id: 'fiori-corporate', title: 'FIORI · POV Corporate', kind: 'Restaurant reel', text: 'POV-style party promo cut at 120 BPM with whip pans, speed ramps and a ticking checklist.', tags: ['Restaurant', 'Trend edit'], flag: 'Spec work'},
