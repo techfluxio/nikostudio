@@ -17,6 +17,8 @@ const REELS = [
 ];
 
 const PROJECTS = [
+  {id: 'tirhutwala', title: 'TirhutWala', what: 'Makhana brand', flag: 'Spec work', text: 'A quiet, premium Instagram feed for a makhana brand from Bihar: one hero per post, almost no text, plus a private-label series for new brands.',
+    shots: [1, 4, 16, 2, 3, 5, 20, 17, 9, 10, 18, 6, 19, 21, 22, 7, 8, 11, 12, 13, 14, 15].map((n) => `tw-${String(n).padStart(2, '0')}`)},
   {id: 'forge', title: 'FORGE', what: 'Gym', text: 'Challenge launch, membership story, class schedule, carousel, quote and coach spotlight.',
     shots: ['gym-1-challenge', 'gym-2-membership-story', 'gym-3-schedule', 'gym-4-carousel-1', 'gym-5-carousel-2', 'gym-6-carousel-3', 'gym-7-quote', 'gym-8-coach']},
   {id: 'slowsunday', title: 'Slow Sunday', what: 'Café', text: 'Launch post, menu story, three-slide carousel, offer, loyalty card and mood post.',
@@ -64,7 +66,7 @@ PROJECTS.forEach((p, pi) => {
   el.innerHTML = `
     <div class="proj-head reveal">
       <div class="proj-title"><span>${String(pi + 1).padStart(2, '0')}</span><h3>${p.title}</h3></div>
-      <div><p>${p.text}</p><div class="tags"><span class="tag">${p.what}</span><span class="tag">${p.shots.length} designs</span><span class="tag concept">Concept</span></div></div>
+      <div><p>${p.text}</p><div class="tags"><span class="tag">${p.what}</span><span class="tag">${p.shots.length} designs</span><span class="tag concept">${p.flag || 'Concept'}</span></div></div>
     </div>
     <div class="strip">${p.shots.map((s, i) => `<button class="shot" data-i="${i}" aria-label="Open ${p.title} design ${i + 1}"><img src="media/work/${p.id}/${s}-t.webp" alt="${p.title} ${p.what.toLowerCase()} design ${i + 1}" loading="lazy" draggable="false"></button>`).join('')}
       ${p.pdf ? `<a class="shot pdf" href="${p.pdf}" target="_blank" rel="noopener">Full media kit<small>Open PDF ↗</small></a>` : ''}</div>`;
